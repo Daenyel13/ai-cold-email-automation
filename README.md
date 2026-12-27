@@ -1,61 +1,136 @@
 # AI Cold Email Automation
 
+### Approval-Controlled Outreach System
+
 **From contact list to confirmed inbox.**
 
-An approval-controlled outreach system built by Justine Daniel Cabawatan using n8n, Python, Gmail API and Luna, a private AI assistant.
+An AI-powered outreach workflow that transforms Excel contact lists into personalized emails, with explicit human approval before Gmail delivery.
 
-[▶ Watch the live demonstration](https://youtu.be/_9_xalKwaxg)
+![n8n](https://img.shields.io/badge/n8n-Workflow_Automation-EA4B71)
+![Groq](https://img.shields.io/badge/Groq-AI_Inference-F55036)
+![Python](https://img.shields.io/badge/Python-Backend-3776AB)
+![Gmail](https://img.shields.io/badge/Gmail-API-EA4335)
+![Status](https://img.shields.io/badge/Status-Working_Prototype-success)
 
-## Business problem
+---
 
-Preparing individualized outreach emails from spreadsheets is repetitive and time-consuming. This project streamlines preparation and delivery while keeping the operator in control.
+## 📌 Project Overview
 
-## Workflow
+The system integrates Luna, a privately developed AI assistant, with n8n to prepare, review and send personalized outreach campaigns from structured contact spreadsheets.
 
-1. Upload an Excel contact list and specify the service offered.
-2. Validate contacts and check duplicates and suppression records.
-3. Generate personalized drafts using available contact information.
-4. Review recipients, subjects and email bodies.
-5. Approve the campaign before Gmail submission.
-6. Receive a campaign status report.
+## 🎯 Business Problem
 
-## Architecture
+Manual outreach requires reviewing contact lists, writing individual messages, checking previous recipients and tracking delivery outcomes. Repetitive work can also introduce duplicate messages and inconsistent personalization.
+
+## 💡 Proposed Solution
+
+A conversational, approval-controlled pipeline that accepts an Excel file, generates personalized drafts, presents them for review and submits approved messages through Gmail.
+
+## ⚙️ Key Features
+
+| Feature | Description |
+|---|---|
+| Excel integration | Accepts independently gathered contact lists and Luna lead reports |
+| AI personalization | Uses available business and contact information to tailor drafts |
+| Contact validation | Checks required email fields and available contact information |
+| Duplicate prevention | Checks previous recipients and suppression records |
+| Deliverability checks | Optional verification; unverified addresses are not represented as verified |
+| Human approval | Reviews recipients, subjects and bodies before sending |
+| Gmail integration | Submits approved messages through Gmail API |
+| Campaign reporting | Tracks submission outcomes and produces an Excel report |
+
+## 🏗️ System Architecture
 
 ```mermaid
 flowchart TD
- A[Excel contact list] --> B[Luna Work Mode]
- B --> C[n8n draft workflow]
- C --> D[AI personalization]
- D --> E[Review and approval]
- E --> F[Gmail API]
- F --> G[Campaign reporting]
+    A[Excel Contact List] --> B[Luna Work Mode]
+    B --> C[n8n Draft Workflow]
+    C --> D[Contact Validation and Duplicate Checks]
+    D --> E[AI Personalization]
+    E --> F[Draft Review]
+    F --> G{Human Approval}
+    G -->|Approved| H[Gmail API]
+    G -->|Not Approved| I[No Send]
+    H --> J[Campaign Reporting]
+    J --> K[Excel Report]
 ```
 
-## Key features
+## 🎬 Video Demonstration
 
-- Supports independently gathered contact spreadsheets and Luna lead reports.
-- Email is the required contact field; business and contact details support personalization.
-- Optional deliverability verification, without representing unverified addresses as verified.
-- Human approval before sending, duplicate prevention and suppression checks.
-- Gmail submission tracking and Excel reporting.
+Watch the complete workflow, from uploading a contact list to reviewing personalized drafts, approving delivery and confirming receipt in a real inbox.
 
-## Technology stack
+[![Watch the Video Demonstration](https://img.youtube.com/vi/_9_xalKwaxg/hqdefault.jpg)](https://youtu.be/_9_xalKwaxg)
 
-n8n · Python · Groq · Gmail API · SQLite · Docker · Excel · Luna
+*Click the thumbnail to watch the demonstration.*
 
-## Demonstration and scope
+## 🛠️ Technical Stack
 
-The video demonstrates the workflow through a controlled real email delivery. Gmail API acceptance alone does not guarantee inbox placement; the demonstration includes recipient-side confirmation. No bulk delivery or automated follow-up performance is claimed.
+| Technology | Purpose |
+|---|---|
+| n8n | Workflow orchestration |
+| Python | Backend and campaign processing |
+| Groq | AI inference and personalization |
+| Gmail API | Approved email submission |
+| SQLite | Persistent campaign and recipient records |
+| Excel | Contact input and campaign reporting |
+| Docker | Self-hosted infrastructure |
+| Luna | Conversational interface and workflow coordination |
 
-This repository is a public technical case study, not a distributable source-code package. Private implementation details and credentials are excluded.
+## 🛡️ Reliability and Safety
 
-## Related projects
+- Explicit approval before sending.
+- Duplicate and suppression checks.
+- Reviewable recipients and message content.
+- Campaign submission tracking.
+- Optional deliverability verification.
+
+Gmail API acceptance alone does not guarantee inbox placement. The controlled demonstration includes recipient-side confirmation.
+
+## 💼 Business Applications
+
+- B2B outreach preparation.
+- Sales development workflows.
+- Marketing agency prospecting.
+- Personalized service introductions.
+- Lead generation follow-through.
+
+## 📈 Potential Business Benefits
+
+- Reduced repetitive email preparation.
+- More consistent personalization and reporting.
+- Improved visibility into campaign outcomes.
+- Human control over outbound communication.
+
+## 🧪 Testing & Validation
+
+| Demonstrated Step | Observed Result |
+|---|---|
+| Excel contact import | Successful |
+| Personalized draft generation | Successful |
+| Conversational approval | Successful |
+| Gmail submission | Successful |
+| Recipient inbox confirmation | Successful |
+| Excel campaign report | Successful |
+
+The demonstration uses a fictional business contact and a controlled test mailbox. No bulk delivery, conversion rate or automated follow-up performance is claimed.
+
+## 📋 Project Status
+
+**Working Prototype — End-to-End Demonstration Completed**
+
+## 🔒 Security and Intellectual Property
+
+This repository is a public technical case study. Private source code, workflow configurations, proprietary prompts, credentials and internal infrastructure details are intentionally excluded.
+
+## 🔗 Related Projects
 
 - [AI Lead Generation & Qualification](https://github.com/Daenyel13/ai-lead-generation-qualification)
 - [Luna AI Assistant](https://github.com/Daenyel13/luna-ai-assistant)
 
-## Author
+## 👨‍💻 Author
 
-**Justine Daniel Cabawatan** — AI & Workflow Automation Specialist
+**Justine Daniel Cabawatan**
+
+AI & Workflow Automation Specialist
 
 [Portfolio](https://github.com/Daenyel13) · [LinkedIn](https://www.linkedin.com/in/justine-daniel-cabawatan-170345235/)
