@@ -134,3 +134,5 @@ This repository is a public technical case study. Private source code, workflow 
 AI & Workflow Automation Specialist
 
 [Portfolio](https://github.com/Daenyel13) · [LinkedIn](https://www.linkedin.com/in/justine-daniel-cabawatan-170345235/)
+
+**Work email:** [jdcabawatan@gmail.com](mailto:jdcabawatan@gmail.com)
